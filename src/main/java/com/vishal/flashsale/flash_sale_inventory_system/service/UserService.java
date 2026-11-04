@@ -19,7 +19,7 @@ public class UserService {
 
         String normalizedEmail = request.email().trim().toLowerCase();
 
-        if(userRepository.existByEmail(normalizedEmail)){
+        if(userRepository.existsByEmail(normalizedEmail)){
             throw new DuplicateEmailException("Email already registered: " + normalizedEmail);
         }
 

@@ -159,12 +159,15 @@ public class OrderService {
                         .productName(oi.getProduct().getName())
                         .quantity(oi.getQuantity())
                         .price(oi.getPrice())
+                        .subtotal(oi.getPrice().multiply(BigDecimal.valueOf(oi.getQuantity())))
+                        .flashSaleId(oi.getFlashSale() != null? oi.getFlashSale().getId() : null)
                         .build())
                 .toList();
 
 
         return OrderResponse.builder()
                 .orderId(order.getId())
+                .userId(order.getUser().getId())
                 .status(order.getStatus())
                 .totalAmount(order.getTotalAmount())
                 .createdAt(order.getCreatedAt())
