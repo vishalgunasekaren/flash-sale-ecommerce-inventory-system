@@ -34,6 +34,7 @@ public class GlobalExceptionHandler {
     }
 
 
+
     private ResponseEntity<Object> build(HttpStatus status, String message){
         Map<String,  Object> body = new LinkedHashMap<>();
         body.put("timestamp", LocalDateTime.now());

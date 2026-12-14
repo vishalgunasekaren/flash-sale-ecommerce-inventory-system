@@ -6,6 +6,7 @@ import com.vishal.flashsale.flash_sale_inventory_system.entity.User;
 import com.vishal.flashsale.flash_sale_inventory_system.exception.DuplicateEmailException;
 import com.vishal.flashsale.flash_sale_inventory_system.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public UserResponse createUser(UserRequest request){
 
@@ -27,7 +29,7 @@ public class UserService {
                 .firstName(request.firstName())
                 .lastName(request.lastName())
                 .email(normalizedEmail)
-                .password(request.passward())
+                .password(passwordEncoder.encode(request.passward()))
                 .role("CUSTOMER")
                 .build();
 
